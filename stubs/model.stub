@@ -1,0 +1,41 @@
+<?php
+
+namespace {{ namespace }};
+
+{{ factoryImport }}
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Console\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+
+// --------------- KOLOM YANG BOLEH DIINSERT MASSIVE ---------------
+#[Fillable(['public_id'])]
+
+// --------------- KOLOM YANG DISEMBUNYIKAN (JANGAN DIHAPUS) ---------------
+#[Hidden(['id'])]
+class {{ class }} extends Model
+{
+    use HasUlids, SoftDeletes;
+
+    {{ factory }}
+
+    // --------------- AUTOMATIONS ---------------
+    public function uniqueIds(): array
+    {
+        return ['public_id'];
+    }
+
+    // --------------- RELASI MODEL ---------------
+    // --- Belum ada relasi
+
+    // --------------- LOCAL SCOPE MODEL ---------------
+    #[Scope] 
+    // ----- Untuk mengambil hanya data yang sudah dihapus
+    protected function trashed(Builder $query): void
+    {
+        $query->onlyTrashed()->orderByDesc('deleted_at');
+    }
+}

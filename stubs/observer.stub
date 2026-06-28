@@ -1,0 +1,58 @@
+<?php
+
+namespace {{ namespace }};
+
+use {{ namespacedModel }};
+
+class {{ class }}
+{
+    /**
+     * Handle the {{ model }} "created" event.
+     *
+     * Fungsi ini akan dijalankan, ketika ada aksi penambahan data baru pada model {{ model }}
+     */
+    public function created({{ model }} ${{ modelVariable }}): void
+    {
+        //
+    }
+
+    /**
+     * Handle the {{ model }} "updated" event.
+     *
+     * Fungsi ini akan dijalankan, ketika ada aksi pengubahan data pada model {{ model }}
+     */
+    public function updated({{ model }} ${{ modelVariable }}): void
+    {
+        //
+    }
+
+    /**
+     * Handle the {{ model }} "deleted" event.
+     *
+     * Fungsi ini akan dijalankan, ketika ada aksi penghapusan data pada model {{ model }}
+     */
+    public function deleted({{ model }} ${{ modelVariable }}): void
+    {
+        //
+    }
+
+    /**
+     * Handle the {{ model }} "restored" event.
+     *
+     * Fungsi ini akan dijalankan, ketika ada aksi pemulihan data pada model {{ model }}
+     */
+    public function restored({{ model }} ${{ modelVariable }}): void
+    {
+        //
+    }
+
+    /**
+     * Handle the {{ model }} "force deleted" event.
+     *
+     * Fungsi ini akan dijalankan, ketika ada aksi penghapusan secara permanen pada model {{ model }}
+     */
+    public function forceDeleted({{ model }} ${{ modelVariable }}): void
+    {
+        //
+    }
+}

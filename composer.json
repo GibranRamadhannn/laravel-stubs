@@ -1,0 +1,51 @@
+{
+  "$schema": "https://getcomposer.org/schema.json",
+  "name": "geebcustom/laravel-stubs",
+  "type": "library",
+  "description": "Custom stubs untuk project baru yang menggunakan Laravel 13. Memudahkan pengembangan dengan format stubs yang telah dikustomisasi.",
+  "keywords": [
+    "laravel",
+    "laravel-13",
+    "stubs",
+    "custom",
+    "geeb"
+  ],
+  "homepage": "https://github.com/GibranRamadhannn/laravel-stubs",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Geeb: Gibran Ramadhan",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": "^8.3",
+    "illuminate/support": "^11.0|^12.0|^13.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^9.0|^10.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Geeb\\LaravelStubs\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Geeb\\LaravelStubs\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Geeb\\LaravelStubs\\StubsServiceProvider"
+      ]
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
